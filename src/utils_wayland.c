@@ -8,10 +8,19 @@
 #include <time.h>
 #include <wayland-client.h>
 
+#define POINTER_SETTLE_MS   30
+#define BUTTON_HOLD_MS      30
+#define DOUBLE_CLICK_GAP_MS 50
+
 static uint32_t now_ms() {
     struct timespec ts;
     clock_gettime(CLOCK_MONOTONIC, &ts);
     return ts.tv_sec * 1000 + ts.tv_nsec / 1000000;
+}
+
+static void sleep_ms(long ms) {
+    struct timespec ts = {.tv_sec = ms / 1000, .tv_nsec = ms % 1000 * 1000000};
+    nanosleep(&ts, NULL);
 }
 
 static void _apply_transform(
@@ -101,15 +110,22 @@ void move_pointer(
     wl_display_roundtrip(state->wl_display);
 
     if (state->click != CLICK_NONE) {
+        sleep_ms(POINTER_SETTLE_MS);
+
         bool is_double = click == CLICK_DOUBLE;
         int  btn       = 271 + (is_double ? CLICK_LEFT_BTN : click);
 
         for (int i = 0; i < (is_double ? 2 : 1); i++) {
+            if (i > 0) {
+                sleep_ms(DOUBLE_CLICK_GAP_MS);
+            }
+
             zwlr_virtual_pointer_v1_button(
                 virt_pointer, now_ms(), btn, WL_POINTER_BUTTON_STATE_PRESSED
             );
             zwlr_virtual_pointer_v1_frame(virt_pointer);
             wl_display_roundtrip(state->wl_display);
+            sleep_ms(BUTTON_HOLD_MS);
 
             zwlr_virtual_pointer_v1_button(
                 virt_pointer, now_ms(), btn, WL_POINTER_BUTTON_STATE_RELEASED
