@@ -6,12 +6,13 @@ See [Supported compositors](#supported-compositors) section for compatibility.
 
 ## Modes
 
-To enable to select a target and click, it has four different modes:
+To enable to select a target and click, it has the following modes:
 - [`floating`](#floating-mode) &mdash; which uses arbitrary areas either given by the user or detected,
 - [`tile`](#tile-mode) &mdash; which uses a grid to select areas,
 - [`bisect`](#bisect-mode) &mdash; which enables to bisect an area,
 - [`split`](#split-mode) &mdash; which enables to successively split an area,
-- [`click`](#click-mode) &mdash; which triggers a click in the middle of an area.
+- [`click`](#click-mode) &mdash; which triggers a click in the middle of an area,
+- [`action`](#action-mode) &mdash; which asks which click to trigger in the middle of an area.
 
 These are set with the `modes` configuration field and can be chained, e.g. `wl-kbptr -o modes=tile,bisect`.
 
@@ -51,6 +52,10 @@ Just like the `bisect` mode, a left, right and middle click can be made by press
 ### Click mode
 
 The `click` mode simply triggers a click in the middle of the selection area. The button is set with `mode_click.button`: `left`, `right`, `middle`, `double` (left double click) or `none`.
+
+### Action mode
+
+The `action` mode shows a menu next to the selected area and lets you choose the click to trigger: `l` for left, `r` for right, `m` for middle, `d` for a left double click and `n` to only move the pointer. `Enter` or `Space` triggers a left click and `Backspace` goes back to the previous mode, e.g. `wl-kbptr -o modes=floating,action -o mode_floating.source=detect`.
 
 ## Drag flag
 

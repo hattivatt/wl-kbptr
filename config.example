@@ -10,7 +10,7 @@
 # The last 3 will be used as left, right and middle click respectively.
 home_row_keys=
 
-# Modes (tile, bisect, split or float) to use; will be chained.
+# Modes (tile, bisect, split, floating, click or action) to use; will be chained.
 modes=tile,bisect
 
 # Status code to exit with when cancelled
@@ -149,6 +149,30 @@ history_border_color=#3339
 [mode_click]
 # Mouse button to trigger: left, right, middle, double or none
 button=left
+
+
+## Configuration for action mode ##
+[mode_action]
+# Background color outside of the selected area
+unselectable_bg_color=#2226
+
+# Border color of the selected area
+area_border_color=#fd0d
+
+# Background color of the action menu
+menu_bg_color=#222d
+
+# Action name color
+label_color=#fffd
+
+# Action key color
+key_color=#fd0d
+
+# Font family for the action menu
+label_font_family=sans-serif
+
+# Font size for the action menu
+label_font_size=16
 
 
 ## Configuration for drag option ##

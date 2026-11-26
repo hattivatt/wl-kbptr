@@ -81,6 +81,16 @@ struct mode_click_config {
     enum click button;
 };
 
+struct mode_action_config {
+    uint32_t unselectable_bg_color;
+    uint32_t area_border_color;
+    uint32_t menu_bg_color;
+    uint32_t label_color;
+    uint32_t key_color;
+    char    *label_font_family;
+    double   label_font_size;
+};
+
 enum drag_marker_shape {
     DRAG_MARKER_CIRCLE,
     DRAG_MARKER_CARET,
@@ -100,6 +110,7 @@ struct config {
     struct mode_bisect_config   mode_bisect;
     struct mode_split_config    mode_split;
     struct mode_click_config    mode_click;
+    struct mode_action_config   mode_action;
     struct mode_drag_config     mode_drag;
 };
 

@@ -376,6 +376,8 @@ struct section_def {
     FIELD(struct mode_split_config, name, default_value, parse, free, desc)
 #define MC_FIELD(name, default_value, parse, free, desc) \
     FIELD(struct mode_click_config, name, default_value, parse, free, desc)
+#define MA_FIELD(name, default_value, parse, free, desc) \
+    FIELD(struct mode_action_config, name, default_value, parse, free, desc)
 #define MD_FIELD(name, default_value, parse, free, desc) \
     FIELD(struct mode_drag_config, name, default_value, parse, free, desc)
 
@@ -395,7 +397,8 @@ static struct section_def section_defs[] = {
         ),
         G_FIELD(
             modes, "tile,bisect", parse_str, free_str,
-            "Modes (tile, bisect, split or float) to use; will be chained."
+            "Modes (tile, bisect, split, floating, click or action) to use; "
+            "will be chained."
         ),
         G_FIELD(
             cancellation_status_code, "0", parse_uint8, noop,
@@ -561,6 +564,31 @@ static struct section_def section_defs[] = {
         MC_FIELD(
             button, "left", parse_click, noop,
             "Mouse button to trigger: left, right, middle, double or none"
+        )
+    ),
+    SECTION(
+        mode_action, "Configuration for action mode",
+        MA_FIELD(
+            unselectable_bg_color, "#2226", parse_color, noop,
+            "Background color outside of the selected area"
+        ),
+        MA_FIELD(
+            area_border_color, "#fd0d", parse_color, noop,
+            "Border color of the selected area"
+        ),
+        MA_FIELD(
+            menu_bg_color, "#222d", parse_color, noop,
+            "Background color of the action menu"
+        ),
+        MA_FIELD(label_color, "#fffd", parse_color, noop, "Action name color"),
+        MA_FIELD(key_color, "#fd0d", parse_color, noop, "Action key color"),
+        MA_FIELD(
+            label_font_family, "sans-serif", parse_str, free_str,
+            "Font family for the action menu"
+        ),
+        MA_FIELD(
+            label_font_size, "16", parse_double, noop,
+            "Font size for the action menu"
         )
     ),
     SECTION(
