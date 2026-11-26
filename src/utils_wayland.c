@@ -5,7 +5,14 @@
 #include "state.h"
 #include "wlr-virtual-pointer-unstable-v1-client-protocol.h"
 
+#include <time.h>
 #include <wayland-client.h>
+
+static uint32_t now_ms() {
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return ts.tv_sec * 1000 + ts.tv_nsec / 1000000;
+}
 
 static void _apply_transform(
     uint32_t *x, uint32_t *y, uint32_t *width, uint32_t *height,
@@ -88,7 +95,7 @@ void move_pointer(
     );
 
     zwlr_virtual_pointer_v1_motion_absolute(
-        virt_pointer, 0, x, y, output_width, output_height
+        virt_pointer, now_ms(), x, y, output_width, output_height
     );
     zwlr_virtual_pointer_v1_frame(virt_pointer);
     wl_display_roundtrip(state->wl_display);
@@ -99,13 +106,13 @@ void move_pointer(
 
         for (int i = 0; i < (is_double ? 2 : 1); i++) {
             zwlr_virtual_pointer_v1_button(
-                virt_pointer, 0, btn, WL_POINTER_BUTTON_STATE_PRESSED
+                virt_pointer, now_ms(), btn, WL_POINTER_BUTTON_STATE_PRESSED
             );
             zwlr_virtual_pointer_v1_frame(virt_pointer);
             wl_display_roundtrip(state->wl_display);
 
             zwlr_virtual_pointer_v1_button(
-                virt_pointer, 0, btn, WL_POINTER_BUTTON_STATE_RELEASED
+                virt_pointer, now_ms(), btn, WL_POINTER_BUTTON_STATE_RELEASED
             );
             zwlr_virtual_pointer_v1_frame(virt_pointer);
             wl_display_roundtrip(state->wl_display);
@@ -141,22 +148,26 @@ void drag_pointer(
     uint32_t ex = end_x, ey = end_y, ew = output_width, eh = output_height;
     _apply_transform(&ex, &ey, &ew, &eh, state->current_output->transform);
 
-    zwlr_virtual_pointer_v1_motion_absolute(virt_pointer, 0, sx, sy, sw, sh);
-    zwlr_virtual_pointer_v1_frame(virt_pointer);
-    wl_display_roundtrip(state->wl_display);
-
-    zwlr_virtual_pointer_v1_button(
-        virt_pointer, 0, 272, WL_POINTER_BUTTON_STATE_PRESSED
+    zwlr_virtual_pointer_v1_motion_absolute(
+        virt_pointer, now_ms(), sx, sy, sw, sh
     );
     zwlr_virtual_pointer_v1_frame(virt_pointer);
     wl_display_roundtrip(state->wl_display);
 
-    zwlr_virtual_pointer_v1_motion_absolute(virt_pointer, 0, ex, ey, ew, eh);
+    zwlr_virtual_pointer_v1_button(
+        virt_pointer, now_ms(), 272, WL_POINTER_BUTTON_STATE_PRESSED
+    );
+    zwlr_virtual_pointer_v1_frame(virt_pointer);
+    wl_display_roundtrip(state->wl_display);
+
+    zwlr_virtual_pointer_v1_motion_absolute(
+        virt_pointer, now_ms(), ex, ey, ew, eh
+    );
     zwlr_virtual_pointer_v1_frame(virt_pointer);
     wl_display_roundtrip(state->wl_display);
 
     zwlr_virtual_pointer_v1_button(
-        virt_pointer, 0, 272, WL_POINTER_BUTTON_STATE_RELEASED
+        virt_pointer, now_ms(), 272, WL_POINTER_BUTTON_STATE_RELEASED
     );
     zwlr_virtual_pointer_v1_frame(virt_pointer);
     wl_display_roundtrip(state->wl_display);
