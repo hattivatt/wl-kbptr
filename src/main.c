@@ -273,7 +273,7 @@ static void handle_keyboard_modifiers(
 ) {
     struct seat *seat = data;
     xkb_state_update_mask(
-        seat->xkb_state, mods_depressed, mods_latched, mods_locked, 0, 0, group
+        seat->xkb_state, mods_depressed, mods_latched, mods_locked, 0, 0, 0
     );
 }
 
