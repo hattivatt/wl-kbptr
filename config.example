@@ -147,7 +147,7 @@ history_border_color=#3339
 
 ## Configuration for click mode ##
 [mode_click]
-# Mouse button to trigger
+# Mouse button to trigger: left, right, middle, double or none
 button=left
 
 

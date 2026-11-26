@@ -94,19 +94,22 @@ void move_pointer(
     wl_display_roundtrip(state->wl_display);
 
     if (state->click != CLICK_NONE) {
-        int btn = 271 + click;
+        bool is_double = click == CLICK_DOUBLE;
+        int  btn       = 271 + (is_double ? CLICK_LEFT_BTN : click);
 
-        zwlr_virtual_pointer_v1_button(
-            virt_pointer, 0, btn, WL_POINTER_BUTTON_STATE_PRESSED
-        );
-        zwlr_virtual_pointer_v1_frame(virt_pointer);
-        wl_display_roundtrip(state->wl_display);
+        for (int i = 0; i < (is_double ? 2 : 1); i++) {
+            zwlr_virtual_pointer_v1_button(
+                virt_pointer, 0, btn, WL_POINTER_BUTTON_STATE_PRESSED
+            );
+            zwlr_virtual_pointer_v1_frame(virt_pointer);
+            wl_display_roundtrip(state->wl_display);
 
-        zwlr_virtual_pointer_v1_button(
-            virt_pointer, 0, btn, WL_POINTER_BUTTON_STATE_RELEASED
-        );
-        zwlr_virtual_pointer_v1_frame(virt_pointer);
-        wl_display_roundtrip(state->wl_display);
+            zwlr_virtual_pointer_v1_button(
+                virt_pointer, 0, btn, WL_POINTER_BUTTON_STATE_RELEASED
+            );
+            zwlr_virtual_pointer_v1_frame(virt_pointer);
+            wl_display_roundtrip(state->wl_display);
+        }
     }
 
     zwlr_virtual_pointer_v1_destroy(virt_pointer);

@@ -50,7 +50,7 @@ Just like the `bisect` mode, a left, right and middle click can be made by press
 
 ### Click mode
 
-The `click` mode simply triggers a click in the middle of the selection area.
+The `click` mode simply triggers a click in the middle of the selection area. The button is set with `mode_click.button`: `left`, `right`, `middle`, `double` (left double click) or `none`.
 
 ## Drag flag
 

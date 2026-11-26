@@ -19,6 +19,7 @@ enum click {
     CLICK_RIGHT_BTN,
     CLICK_MIDDLE_BTN,
     CLICK_DRAG,
+    CLICK_DOUBLE,
 };
 
 int max(int a, int b);

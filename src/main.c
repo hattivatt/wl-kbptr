@@ -627,6 +627,9 @@ static void print_result(struct state *state) {
     case CLICK_DRAG:
         click = 'd';
         break;
+    case CLICK_DOUBLE:
+        click = 'D';
+        break;
     case CLICK_NONE:
         click = 'n';
     }

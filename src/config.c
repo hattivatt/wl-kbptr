@@ -286,10 +286,12 @@ static int parse_click(void *dest, char *value) {
         *out = CLICK_RIGHT_BTN;
     } else if (strcmp(value, "middle") == 0) {
         *out = CLICK_MIDDLE_BTN;
+    } else if (strcmp(value, "double") == 0) {
+        *out = CLICK_DOUBLE;
     } else {
         LOG_ERR(
-            "Invalid click button '%s'. Should be 'left', 'right', 'middle' or "
-            "'none'.",
+            "Invalid click button '%s'. Should be 'left', 'right', 'middle', "
+            "'double' or 'none'.",
             value
         );
         return 1;
@@ -556,7 +558,10 @@ static struct section_def section_defs[] = {
     ),
     SECTION(
         mode_click, "Configuration for click mode",
-        MC_FIELD(button, "left", parse_click, noop, "Mouse button to trigger")
+        MC_FIELD(
+            button, "left", parse_click, noop,
+            "Mouse button to trigger: left, right, middle, double or none"
+        )
     ),
     SECTION(
         mode_drag, "Configuration for drag option",
